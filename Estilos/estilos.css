@@ -1,0 +1,306 @@
+/* Estilos por defecto */
+:root {
+  --color-primario: #68BEE8;
+  --color-secundario: #B8D8E8;
+  --color-soporte: #6BE6E8;
+  --color-hover: #6897E8;
+  --color-texto: #222;
+  --color-blanco: #fff;
+  --color-footer: #0B6FA4;
+  --fuente: "Inter", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fuente);
+  background-color: var(--color-secundario);
+  color: var(--color-texto);
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+/* ====== HEADER ====== */
+header {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+  gap: 10px;
+  position: relative;
+}
+
+header .logo {
+  font-size: 1.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* ====== NAVEGACIÓN ====== */
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--color-blanco);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1em;
+}
+
+nav a:hover {
+  text-decoration: underline;
+  color: #E1F4FC;
+}
+
+/* ====== MENÚ HAMBURGUESA ====== */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-blanco);
+  font-size: 1.8em;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+
+/* ====== HERO ====== */
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.hero img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  margin: 0 auto 20px auto;
+  display: block;
+}
+
+.hero h1 {
+  font-size: 2.5em;
+  margin: 10px 0;
+  color: #153348;
+}
+
+/* ====== VÍDEO ====== */
+video {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  margin: 20px auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ====== BOTÓN ====== */
+.btn {
+  display: inline-block;
+  background-color: var(--color-soporte);
+  color: var(--color-texto);
+  padding: 12px 30px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 15px;
+  border: 1px solid #5AC6C8;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--color-hover);
+  color: var(--color-blanco);
+}
+
+/* ====== BUSCADOR ====== */
+.buscador {
+  text-align: center;
+  padding: 20px;
+  background-color: rgba(255,255,255,0.3);
+  margin: 20px 0;
+}
+
+.buscador input[type="search"] {
+  padding: 10px;
+  width: 60%;
+  max-width: 400px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* ====== CONTENEDOR ====== */
+.contenedor {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ====== TARJETAS CON GRID ====== */
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  background-color: var(--color-blanco);
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* ====== IMÁGENES RESPONSIVE / MINIATURAS ====== */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.miniatura {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+  display: block;
+  transition: opacity 0.3s;
+}
+
+.miniatura:hover {
+  opacity: 0.85;
+}
+
+.enlace-miniatura {
+  display: block;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+/* ====== IMAGEN ARTÍCULO (fiestas, actividades) ====== */
+.img-responsive {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+  display: block;
+}
+
+/* ====== ESTILOS FORMULARIO ====== */
+.formulario-caja {
+  background-color: var(--color-blanco);
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+form input, form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+form textarea {
+  resize: none;
+}
+
+/* ====== FOOTER ====== */
+footer {
+  background-color: var(--color-footer);
+  color: var(--color-blanco);
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+footer a {
+  color: #F2A03D;
+  text-decoration: none;
+}
+
+.licencia-cc {
+  margin-top: 12px;
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+
+.licencia-cc img {
+  height: 1.1em;
+  width: auto;
+  vertical-align: middle;
+  margin-left: 3px;
+}
+
+/* ====== UTILIDAD ====== */
+.centrado {
+  text-align: center;
+}
+
+/* ====== RESPONSIVE: MÓVIL ====== */
+@media (max-width: 768px) {
+  header {
+    padding: 15px 20px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+    padding: 5px 0;
+  }
+
+  nav ul.abierto {
+    display: flex;
+  }
+
+  nav ul li a {
+    display: block;
+    padding: 10px 5px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .hero h1 {
+    font-size: 1.8em;
+  }
+
+  .buscador input[type="search"] {
+    width: 90%;
+  }
+
+  .grid-tarjetas {
+    grid-template-columns: 1fr;
+  }
+}

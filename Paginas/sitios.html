@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sitios de Interés - Miajadas</title>
+  <link rel="icon" type="image/svg+xml" href="../tomate.ico">
+  <link rel="stylesheet" href="../Estilos/estilos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <div class="logo">Miajadas</div>
+    <button type="button" class="menu-toggle" onclick="document.querySelector('nav ul').classList.toggle('abierto')" aria-label="Abrir menú">&#9776;</button>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="sitios.html">Sitios</a></li>
+        <li><a href="fiestas.html">Fiestas</a></li>
+        <li><a href="cultura.html">Cultura</a></li>
+        <li><a href="actividades.html">Actividades</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <h1 class="centrado">Sitios Emblemáticos</h1>
+
+    <div class="grid-tarjetas">
+
+      <article class="tarjeta">
+        <a href="../Img/IglesiaSantiagoApostol1.jpg" class="enlace-miniatura">
+          <img src="../Img/IglesiaSantiagoApostol1.jpg" alt="Iglesia Santiago Apóstol" class="miniatura" loading="lazy">
+        </a>
+        <h3>Iglesia Santiago Apóstol</h3>
+        <p>Templo parroquial de gran valor histórico en el centro.</p>
+      </article>
+
+      <article class="tarjeta">
+        <a href="../Img/palacioobispoaolia.jpg" class="enlace-miniatura">
+          <img src="../Img/palacioobispoaolia.jpg" alt="Palacio Obispo Solís" class="miniatura" loading="lazy">
+        </a>
+        <h3>Palacio Obispo Solís</h3>
+        <p>Antigua residencia señorial con arquitectura típica.</p>
+      </article>
+
+      <article class="tarjeta">
+        <a href="../Img/tomate.jpg" class="enlace-miniatura">
+          <img src="../Img/tomate.jpg" alt="Tomate Gigante" class="miniatura" loading="lazy">
+        </a>
+        <h3>Monumento al Tomate</h3>
+        <p>Símbolo icónico de la agricultura local.</p>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Saúl Correyero</p>
+    <div class="licencia-cc">
+      <a href="https://miajadas.netlify.app">Miajadas</a> © 2026 by <a href="https://miajadas.netlify.app">Saúl Correyero</a>
+      está bajo licencia
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+      <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC">
+      <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="BY">
+      <img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="NC">
+      <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="SA">
+    </div>
+  </footer>
+
+</body>
+</html>

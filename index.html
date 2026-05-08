@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Descubre Miajadas</title>
+  <link rel="icon" type="image/svg+xml" href="./tomate.ico">
+  <link rel="stylesheet" href="./Estilos/estilos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <div class="logo">Miajadas</div>
+    <button type="button" class="menu-toggle" onclick="document.querySelector('nav ul').classList.toggle('abierto')" aria-label="Abrir menú">&#9776;</button>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="./Paginas/sitios.html">Sitios</a></li>
+        <li><a href="./Paginas/fiestas.html">Fiestas</a></li>
+        <li><a href="./Paginas/cultura.html">Cultura</a></li>
+        <li><a href="./Paginas/actividades.html">Actividades</a></li>
+        <li><a href="./Paginas/contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="./Img/logo-miajadas.png" alt="Logo Miajadas" loading="lazy">
+    <h1>Descubre Miajadas</h1>
+    <p>Explora un lugar único. Descubre Miajadas, sus fiestas, culturas y tradiciones emblemáticas.</p>
+    <video controls>
+      <source src="./Video/igelsia_santiago_miajadas_saul.mp4" type="video/mp4">
+      Tu navegador no soporta el elemento de video.
+    </video>
+    <a href="./Paginas/sitios.html" class="btn">Descubrir</a>
+  </section>
+
+  <section class="buscador">
+    <input type="search" placeholder="Buscar lugares o actividades...">
+    <button class="btn" style="padding: 10px 20px; margin-left: 10px;">Buscar</button>
+  </section>
+
+  <section class="contenedor" id="mapa" style="text-align: center;">
+    <h2>Encuentra Miajadas</h2>
+    <p>Consulta el mapa para ubicar los atractivos más destacados.</p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12308.572793668746!2d-5.918420655419922!3d39.15187889999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd15ea6666666667%3A0x6666666666666666!2sMiajadas%2C%20C%C3%A1ceres!5e0!3m2!1ses!2ses" width="100%" height="450" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+
+  <footer>
+    <p>© 2025 Saúl Correyero | <a href="#">Política de privacidad</a></p>
+    <div class="licencia-cc">
+      <a href="https://miajadas.netlify.app">Miajadas</a> © 2026 by <a href="https://miajadas.netlify.app">Saúl Correyero</a>
+      está bajo licencia
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+      <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC">
+      <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="BY">
+      <img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="NC">
+      <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="SA">
+    </div>
+  </footer>
+
+</body>
+</html>
