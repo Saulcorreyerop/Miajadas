@@ -1,12 +1,31 @@
-/* Estilos por defecto */
+/* =========================================================
+   DESCUBRE MIAJADAS — Hoja de estilos
+   Guía de estilos basada en Figma (paleta de color + tipografía Inter).
+   Contraste de color revisado para cumplir WCAG AA (extensión WAVE).
+   ========================================================= */
+
+/* ====== VARIABLES — GUÍA DE ESTILOS (FIGMA) ====== */
 :root {
-  --color-primario: #68BEE8;
-  --color-secundario: #B8D8E8;
-  --color-soporte: #6BE6E8;
-  --color-hover: #6897E8;
-  --color-texto: #222;
-  --color-blanco: #fff;
-  --color-footer: #0B6FA4;
+  /* Colores principales */
+  --color-primario:      #6BBEE8; /* Primario      */
+  --color-hover:         #6B97E8; /* Hover         */
+  --color-deshabilitado: #D0D9E0; /* Deshabilitado */
+  --color-secundario:    #B8D8E8; /* Secundario    */
+  --color-soporte:       #6BE6E8; /* Soporte       */
+
+  /* Escala de tono (de claro a oscuro) */
+  --color-100: #F6FBFF; /* 100% */
+  --color-75:  #7A9CB7; /*  75% */
+  --color-50:  #3E6686; /*  50% */
+  --color-25:  #15334B; /*  25% */
+  --color-0:   #010E18; /*   0% */
+
+  /* Alias semánticos */
+  --color-texto:  #15334B; /* Texto principal (contraste AA) */
+  --color-blanco: #ffffff;
+  --color-footer: #15334B; /* Pie de página */
+
+  /* Tipografía */
   --fuente: "Inter", sans-serif;
 }
 
@@ -21,17 +40,43 @@ body {
   margin: 0;
   padding: 0;
   line-height: 1.5;
+  font-size: 0.875rem; /* Paragraph · Inter 14px */
+}
+
+/* ====== TIPOGRAFÍA (ESCALA FIGMA) ====== */
+h1 {
+  font-size: clamp(2.25rem, 4vw + 1rem, 4rem); /* H1 · Inter 64px (fluido) */
+  line-height: 1.15;
+  color: var(--color-25);
+  margin: 0.4em 0;
+}
+h2 {
+  font-size: 2rem;   /* H2 · Inter 32px */
+  line-height: 1.25;
+  color: var(--color-25);
+}
+h3 {
+  font-size: 1rem;   /* H3 · Inter 16px */
+  line-height: 1.3;
+  color: var(--color-25);
+}
+p {
+  font-size: 0.875rem; /* Paragraph · Inter 14px */
+}
+small,
+.texto-small {
+  font-size: 0.75rem; /* Small · Inter 12px */
 }
 
 /* ====== HEADER ====== */
 header {
   background-color: var(--color-primario);
-  color: var(--color-blanco);
+  color: var(--color-25);
   padding: 15px 40px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 3px solid rgba(0,0,0,0.1);
+  border-bottom: 3px solid rgba(0, 0, 0, 0.1);
   flex-wrap: wrap;
   gap: 10px;
   position: relative;
@@ -41,6 +86,7 @@ header .logo {
   font-size: 1.8em;
   font-weight: bold;
   text-transform: uppercase;
+  color: var(--color-25);
 }
 
 /* ====== NAVEGACIÓN ====== */
@@ -49,19 +95,61 @@ nav ul {
   margin: 0;
   padding: 0;
   display: flex;
+  align-items: center;
   gap: 20px;
 }
 
 nav a {
-  color: var(--color-blanco);
+  color: var(--color-25);
   text-decoration: none;
-  font-weight: 500;
-  font-size: 1.1em;
+  font-weight: 600;
+  font-size: 1.05em;
 }
 
 nav a:hover {
   text-decoration: underline;
-  color: #E1F4FC;
+  color: var(--color-0);
+}
+
+/* ====== SELECTOR DE IDIOMA (banderas · Bootstrap dropdown) ====== */
+.nav-idioma {
+  position: relative;
+}
+
+.btn-idioma {
+  background: transparent;
+  border: 1px solid rgba(21, 51, 75, 0.4);
+  color: var(--color-25);
+  font-family: var(--fuente);
+  font-weight: 600;
+  font-size: 0.85em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.btn-idioma:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.btn-idioma img {
+  border-radius: 2px;
+  display: block;
+}
+
+.dropdown-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fuente);
+  font-size: 0.9rem;
+}
+
+.dropdown-menu .dropdown-item img {
+  border-radius: 2px;
 }
 
 /* ====== MENÚ HAMBURGUESA ====== */
@@ -69,7 +157,7 @@ nav a:hover {
   display: none;
   background: none;
   border: none;
-  color: var(--color-blanco);
+  color: var(--color-25);
   font-size: 1.8em;
   cursor: pointer;
   line-height: 1;
@@ -88,15 +176,13 @@ nav a:hover {
   max-width: 100%;
   height: auto;
   border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   margin: 0 auto 20px auto;
   display: block;
 }
 
 .hero h1 {
-  font-size: 2.5em;
   margin: 10px 0;
-  color: #153348;
 }
 
 /* ====== VÍDEO ====== */
@@ -107,33 +193,74 @@ video {
   border-radius: 10px;
   display: block;
   margin: 20px auto;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ====== TRANSCRIPCIÓN DEL VÍDEO ====== */
+.transcripcion {
+  max-width: 800px;
+  margin: 0 auto 10px auto;
+  text-align: center;
+}
+
+#textoTranscripcion {
+  background-color: var(--color-100);
+  border: 1px solid var(--color-secundario);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-top: 12px;
+  text-align: left;
+  color: var(--color-25);
+}
+
+#textoTranscripcion p {
+  margin: 0 0 10px 0;
+}
+
+#textoTranscripcion .hablante {
+  font-weight: 700;
+  color: var(--color-50);
 }
 
 /* ====== BOTÓN ====== */
 .btn {
   display: inline-block;
   background-color: var(--color-soporte);
-  color: var(--color-texto);
+  color: var(--color-0);
   padding: 12px 30px;
   border-radius: 5px;
   text-decoration: none;
   font-weight: bold;
   margin-top: 15px;
-  border: 1px solid #5AC6C8;
+  border: 1px solid #5ac6c8;
   cursor: pointer;
+  font-family: var(--fuente);
 }
 
 .btn:hover {
   background-color: var(--color-hover);
-  color: var(--color-blanco);
+  color: var(--color-0);
+}
+
+.btn:active {
+  background-color: var(--color-secundario);
+  color: var(--color-25);
+}
+
+/* Estado deshabilitado (guía Figma) */
+.btn:disabled,
+.btn.disabled {
+  background-color: var(--color-deshabilitado);
+  color: var(--color-75);
+  border-color: var(--color-deshabilitado);
+  cursor: not-allowed;
 }
 
 /* ====== BUSCADOR ====== */
 .buscador {
   text-align: center;
   padding: 20px;
-  background-color: rgba(255,255,255,0.3);
+  background-color: rgba(255, 255, 255, 0.3);
   margin: 20px 0;
 }
 
@@ -143,6 +270,7 @@ video {
   max-width: 400px;
   border: 1px solid #ccc;
   border-radius: 5px;
+  font-family: var(--fuente);
 }
 
 /* ====== CONTENEDOR ====== */
@@ -150,6 +278,35 @@ video {
   max-width: 1000px;
   margin: 0 auto;
   padding: 20px;
+}
+
+/* ====== GALERÍA / CARRUSEL (Bootstrap) ====== */
+.carrusel-galeria {
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.carrusel-galeria .carousel-item img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+
+.carousel-caption {
+  background: rgba(1, 14, 24, 0.6);
+  border-radius: 8px;
+  padding: 10px 18px;
+  left: 15%;
+  right: 15%;
+  bottom: 1.5rem;
+}
+
+.carousel-caption h3,
+.carousel-caption p {
+  color: var(--color-blanco);
 }
 
 /* ====== TARJETAS CON GRID ====== */
@@ -164,7 +321,7 @@ video {
   padding: 15px;
   border-radius: 8px;
   text-align: center;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   margin-bottom: 20px;
 }
 
@@ -216,16 +373,34 @@ form label {
   font-weight: bold;
 }
 
-form input, form textarea {
+form input,
+form textarea {
   width: 100%;
   padding: 10px;
   margin-bottom: 15px;
   border: 1px solid #ccc;
   border-radius: 4px;
+  font-family: var(--fuente);
 }
 
 form textarea {
   resize: none;
+}
+
+/* Estados de los campos (guía Figma) */
+form input:focus,
+form textarea:focus,
+.buscador input:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(107, 190, 232, 0.35);
+}
+
+form input:disabled,
+form textarea:disabled {
+  background-color: var(--color-deshabilitado);
+  color: var(--color-75);
+  cursor: not-allowed;
 }
 
 /* ====== FOOTER ====== */
@@ -238,14 +413,18 @@ footer {
 }
 
 footer a {
-  color: #F2A03D;
+  color: var(--color-soporte);
   text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
 }
 
 .licencia-cc {
   margin-top: 12px;
   font-size: 0.85em;
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 .licencia-cc img {
@@ -258,6 +437,19 @@ footer a {
 /* ====== UTILIDAD ====== */
 .centrado {
   text-align: center;
+}
+
+/* Texto solo para lectores de pantalla (accesibilidad) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ====== RESPONSIVE: MÓVIL ====== */
@@ -277,6 +469,7 @@ footer a {
   nav ul {
     display: none;
     flex-direction: column;
+    align-items: stretch;
     gap: 0;
     width: 100%;
     padding: 5px 0;
@@ -289,11 +482,16 @@ footer a {
   nav ul li a {
     display: block;
     padding: 10px 5px;
-    border-top: 1px solid rgba(255,255,255,0.2);
+    border-top: 1px solid rgba(21, 51, 75, 0.2);
+  }
+
+  .nav-idioma {
+    padding: 10px 5px;
+    border-top: 1px solid rgba(21, 51, 75, 0.2);
   }
 
   .hero h1 {
-    font-size: 1.8em;
+    font-size: 2rem;
   }
 
   .buscador input[type="search"] {
@@ -302,5 +500,9 @@ footer a {
 
   .grid-tarjetas {
     grid-template-columns: 1fr;
+  }
+
+  .carrusel-galeria .carousel-item img {
+    height: 240px;
   }
 }

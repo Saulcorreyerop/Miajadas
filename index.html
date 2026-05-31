@@ -1,64 +1,336 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Descubre Miajadas</title>
-  <link rel="icon" type="image/svg+xml" href="./tomate.ico">
-  <link rel="stylesheet" href="./Estilos/estilos.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Descubre Miajadas</title>
+    <link rel="icon" type="image/svg+xml" href="./tomate.ico" />
+    <!-- Bootstrap 5.3 (CDN) — se carga ANTES que estilos.css para que lo personalizado prevalezca -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./Estilos/estilos.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="logo">Miajadas</div>
+      <button
+        type="button"
+        class="menu-toggle"
+        onclick="document.querySelector('nav ul').classList.toggle('abierto')"
+        aria-label="Abrir menú"
+      >
+        &#9776;
+      </button>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="./Paginas/sitios.html">Sitios</a></li>
+          <li><a href="./Paginas/fiestas.html">Fiestas</a></li>
+          <li><a href="./Paginas/cultura.html">Cultura</a></li>
+          <li><a href="./Paginas/actividades.html">Actividades</a></li>
+          <li><a href="./Paginas/contacto.html">Contacto</a></li>
+          <!-- Selector de idioma (Bootstrap dropdown · solo visual, sin funcionalidad) -->
+          <li class="nav-idioma dropdown">
+            <a
+              class="btn-idioma dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-label="Seleccionar idioma"
+            >
+              <img
+                src="https://flagcdn.com/24x18/es.png"
+                alt=""
+                width="24"
+                height="18"
+              />
+              ES
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <a class="dropdown-item" href="#"
+                  ><img
+                    src="https://flagcdn.com/24x18/es.png"
+                    alt=""
+                    width="24"
+                    height="18"
+                  />
+                  Español</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"
+                  ><img
+                    src="https://flagcdn.com/24x18/gb.png"
+                    alt=""
+                    width="24"
+                    height="18"
+                  />
+                  English</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"
+                  ><img
+                    src="https://flagcdn.com/24x18/fr.png"
+                    alt=""
+                    width="24"
+                    height="18"
+                  />
+                  Français</a
+                >
+              </li>
+              <li>
+                <a class="dropdown-item" href="#"
+                  ><img
+                    src="https://flagcdn.com/24x18/pt.png"
+                    alt=""
+                    width="24"
+                    height="18"
+                  />
+                  Português</a
+                >
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </header>
 
-  <header>
-    <div class="logo">Miajadas</div>
-    <button type="button" class="menu-toggle" onclick="document.querySelector('nav ul').classList.toggle('abierto')" aria-label="Abrir menú">&#9776;</button>
-    <nav>
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="./Paginas/sitios.html">Sitios</a></li>
-        <li><a href="./Paginas/fiestas.html">Fiestas</a></li>
-        <li><a href="./Paginas/cultura.html">Cultura</a></li>
-        <li><a href="./Paginas/actividades.html">Actividades</a></li>
-        <li><a href="./Paginas/contacto.html">Contacto</a></li>
-      </ul>
-    </nav>
-  </header>
+    <section class="hero">
+      <img src="./Img/logo-miajadas.png" alt="Logo Miajadas" loading="lazy" />
+      <h1>Descubre Miajadas</h1>
+      <p>
+        Explora un lugar único. Descubre Miajadas, sus fiestas, culturas y
+        tradiciones emblemáticas.
+      </p>
+      <video controls>
+        <source
+          src="./Video/Igelsia_Santiago_Miajadas_Saul.mp4"
+          type="video/mp4"
+        />
+        Tu navegador no soporta el elemento de video.
+      </video>
+      <a href="./Paginas/sitios.html" class="btn">Descubrir</a>
+    </section>
 
-  <section class="hero">
-    <img src="./Img/logo-miajadas.png" alt="Logo Miajadas" loading="lazy">
-    <h1>Descubre Miajadas</h1>
-    <p>Explora un lugar único. Descubre Miajadas, sus fiestas, culturas y tradiciones emblemáticas.</p>
-    <video controls>
-      <source src="./Video/Igelsia_Santiago_Miajadas_Saul.mp4" type="video/mp4">
-      Tu navegador no soporta el elemento de video.
-    </video>
-    <a href="./Paginas/sitios.html" class="btn">Descubrir</a>
-  </section>
+    <!-- Transcripción del vídeo (Bootstrap collapse) -->
+    <section class="transcripcion">
+      <button
+        class="btn"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#textoTranscripcion"
+        aria-expanded="false"
+        aria-controls="textoTranscripcion"
+      >
+        Mostrar / ocultar transcripción del vídeo
+      </button>
+      <div class="collapse" id="textoTranscripcion">
+        <p>
+          <span class="hablante">Narrador:</span> Hola, bienvenidos a
+          Descubriendo Miajadas.
+        </p>
+        <p>
+          Al hablar de Miajadas no podemos dejar de lado su patrimonio más
+          importante. Hoy vamos a hablar sobre la Iglesia de Santiago Apóstol,
+          el corazón histórico de la localidad.
+        </p>
+        <p>
+          Este importante templo se construyó principalmente durante el siglo
+          XVI.
+        </p>
+        <p>
+          Si os fijáis en su fachada, es una mezcla perfecta entre los estilos
+          gótico y renacentista; está construida con bloques de piedra. Lo que
+          más destaca sobre cualquier punto del pueblo es su enorme torreón del
+          campanario, un punto imponente que vigila Miajadas y que todos podemos
+          observar desde cualquier lugar.
+        </p>
+        <p>
+          Y aunque no la pueda enseñar por dentro, es igual de sorprendente o
+          más. Al entrar llama muchísimo más la atención por su amplitud y su
+          bóveda de crucería, típica del gótico; además, alberga un retablo
+          mayor precioso y varias tallas de gran valor artístico y sentimental
+          para los vecinos.
+        </p>
+        <p>
+          En definitiva, es una parada obligatoria si decides venir a visitar la
+          Capital Europea del Tomate.
+        </p>
+        <p>
+          Gracias por visitar nuestra web. Estaremos encantados de verte pronto
+          por aquí, disfrutando de nuestros sitios más emblemáticos.
+        </p>
+      </div>
+    </section>
 
-  <section class="buscador">
-    <input type="search" placeholder="Buscar lugares o actividades...">
-    <button class="btn" style="padding: 10px 20px; margin-left: 10px;">Buscar</button>
-  </section>
+    <section class="buscador">
+      <label for="busqueda" class="visually-hidden"
+        >Buscar lugares o actividades</label
+      >
+      <input
+        type="search"
+        id="busqueda"
+        name="busqueda"
+        placeholder="Buscar lugares o actividades..."
+      />
+      <button
+        type="button"
+        class="btn"
+        style="padding: 10px 20px; margin-left: 10px"
+      >
+        Buscar
+      </button>
+    </section>
 
-  <section class="contenedor" id="mapa" style="text-align: center;">
-    <h2>Encuentra Miajadas</h2>
-    <p>Consulta el mapa para ubicar los atractivos más destacados.</p>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12308.572793668746!2d-5.918420655419922!3d39.15187889999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd15ea6666666667%3A0x6666666666666666!2sMiajadas%2C%20C%C3%A1ceres!5e0!3m2!1ses!2ses" width="100%" height="450" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
-  </section>
+    <!-- Galería de sitios emblemáticos (Bootstrap carousel) -->
+    <section class="contenedor" style="text-align: center">
+      <h2>Sitios Emblemáticos</h2>
+      <p>
+        Un recorrido visual por los lugares más representativos de Miajadas.
+      </p>
+      <div
+        id="carruselSitios"
+        class="carousel slide carrusel-galeria"
+        data-bs-ride="carousel"
+      >
+        <div class="carousel-indicators">
+          <button
+            type="button"
+            data-bs-target="#carruselSitios"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="Diapositiva 1: Iglesia de Santiago Apóstol"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#carruselSitios"
+            data-bs-slide-to="1"
+            aria-label="Diapositiva 2: Palacio del Obispo Solís"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#carruselSitios"
+            data-bs-slide-to="2"
+            aria-label="Diapositiva 3: Monumento al Tomate"
+          ></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img
+              src="./Img/IglesiaSantiagoApostol1.jpg"
+              class="d-block w-100"
+              alt="Iglesia de Santiago Apóstol de Miajadas"
+            />
+            <div class="carousel-caption d-none d-md-block">
+              <h3>Iglesia de Santiago Apóstol</h3>
+              <p>Templo parroquial de gran valor histórico en el centro.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img
+              src="./Img/palacioobispoaolia.jpg"
+              class="d-block w-100"
+              alt="Palacio del Obispo Solís de Miajadas"
+            />
+            <div class="carousel-caption d-none d-md-block">
+              <h3>Palacio del Obispo Solís</h3>
+              <p>Antigua residencia señorial con arquitectura típica.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img
+              src="./Img/tomate.jpg"
+              class="d-block w-100"
+              alt="Monumento al Tomate de Miajadas"
+            />
+            <div class="carousel-caption d-none d-md-block">
+              <h3>Monumento al Tomate</h3>
+              <p>Símbolo icónico de la agricultura local.</p>
+            </div>
+          </div>
+        </div>
+        <button
+          class="carousel-control-prev"
+          type="button"
+          data-bs-target="#carruselSitios"
+          data-bs-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button
+          class="carousel-control-next"
+          type="button"
+          data-bs-target="#carruselSitios"
+          data-bs-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+      </div>
+    </section>
 
-  <footer>
-    <p>© 2025 Saúl Correyero | <a href="#">Política de privacidad</a></p>
-    <div class="licencia-cc">
-      <a href="https://miajadas.netlify.app">Miajadas</a> © 2026 by <a href="https://miajadas.netlify.app">Saúl Correyero</a>
-      está bajo licencia
-      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
-      <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="CC">
-      <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="BY">
-      <img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="NC">
-      <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="SA">
-    </div>
-  </footer>
+    <section class="contenedor" id="mapa" style="text-align: center">
+      <h2>Encuentra Miajadas</h2>
+      <p>Consulta el mapa para ubicar los atractivos más destacados.</p>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12308.572793668746!2d-5.918420655419922!3d39.15187889999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd15ea6666666667%3A0x6666666666666666!2sMiajadas%2C%20C%C3%A1ceres!5e0!3m2!1ses!2ses"
+        title="Mapa de Miajadas en Google Maps"
+        width="100%"
+        height="450"
+        style="border: 0; border-radius: 10px"
+        allowfullscreen=""
+        loading="lazy"
+      ></iframe>
+    </section>
 
-</body>
+    <footer>
+      <p>&copy; 2025 Saúl Correyero | <a href="#">Política de privacidad</a></p>
+      <div class="licencia-cc">
+        <a href="https://miajadas.netlify.app">Miajadas</a> &copy; 2026 by Saúl
+        Correyero está bajo licencia
+        <a
+          href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          target="_blank"
+          rel="noopener"
+          >CC BY-NC-SA 4.0</a
+        >
+        <img
+          src="https://mirrors.creativecommons.org/presskit/icons/cc.svg"
+          alt="Creative Commons"
+        />
+        <img
+          src="https://mirrors.creativecommons.org/presskit/icons/by.svg"
+          alt="Atribución"
+        />
+        <img
+          src="https://mirrors.creativecommons.org/presskit/icons/nc.svg"
+          alt="No comercial"
+        />
+        <img
+          src="https://mirrors.creativecommons.org/presskit/icons/sa.svg"
+          alt="Compartir igual"
+        />
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS bundle (incluye Popper) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
 </html>
